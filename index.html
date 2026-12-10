@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Richmond! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --gold-light: #fef08a;
+      --gold-main: #eab308;
+      --gold-dark: #a16207;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(234, 179, 8, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #131c33 0%, #070b14 65%, #04060b 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Fullscreen Particle & Firework Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Ambient Starfield Background */
+    .stars {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 75% 15%, rgba(254,240,138,0.7), transparent),
+        radial-gradient(2px 2px at 45% 70%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 85% 65%, rgba(254,240,138,0.5), transparent),
+        radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.5), transparent);
+      background-size: 400px 400px;
+      animation: drift 60s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-400px); }
+    }
+
+    /* --- ENVELOPE / WAX SEAL INTRO OVERLAY --- */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #11192e 0%, #050811 100%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s;
+    }
+
+    #intro-screen.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      max-width: 460px;
+      width: 100%;
+      background: linear-gradient(145deg, rgba(22, 32, 56, 0.9), rgba(10, 15, 29, 0.95));
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(234, 179, 8, 0.12);
+    }
+
+    .envelope-date {
+      font-size: 0.78rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .envelope-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .envelope-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 34px;
+    }
+
+    .wax-seal-btn {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3px solid #fde047;
+      background: radial-gradient(circle at 30% 30%, #facc15, #ca8a04 65%, #854d0e 100%);
+      color: #1e1302;
+      font-family: 'Cinzel', serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(234, 179, 8, 0.45), inset 0 2px 6px rgba(255,255,255,0.6);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      animation: pulseSeal 2.4s infinite;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 14px 40px rgba(250, 204, 21, 0.7);
+    }
+
+    .tap-hint {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.85;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.55); }
+      50% { box-shadow: 0 0 0 18px rgba(234, 179, 8, 0); }
+    }
+
+    /* --- MAIN CONTENT --- */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 90px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .badge-date {
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text-main);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold-main);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 20px 10px 44px;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 0.82rem;
+      color: var(--gold-main);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.8rem, 8vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      background: linear-gradient(90deg, #fde047, #ffffff, #eab308, #fef08a);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+      margin-bottom: 18px;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    .hero-subtitle {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+      font-size: 1.08rem;
+    }
+
+    .cta-primary {
+      background: linear-gradient(135deg, #facc15, #ca8a04);
+      color: #0f172a;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(234, 179, 8, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(234, 179, 8, 0.5);
+    }
+
+    /* Glass Section Card */
+    .glass-section {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 36px 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 26px;
+    }
+
+    /* Interactive Cake */
+    .cake-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cake-svg {
+      width: 280px;
+      max-width: 100%;
+      height: auto;
+      cursor: pointer;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+    }
+
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 0.9s infinite alternate ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: scale(0.1);
+    }
+
+    .smoke {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .smoke.rising {
+      opacity: 0.75;
+      animation: riseSmoke 2.2s ease-out forwards;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.08, 0.94) rotate(2deg); }
+      100% { transform: scale(0.96, 1.06) rotate(-1deg); }
+    }
+
+    @keyframes riseSmoke {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.8; }
+      100% { transform: translateY(-28px) scale(1.4); opacity: 0; }
+    }
+
+    .cake-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .wish-banner {
+      margin-top: 18px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      color: var(--gold-light);
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .wish-banner.visible {
+      display: block;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Personal Letter */
+    .letter-box {
+      max-width: 680px;
+      margin: 0 auto;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: #f1f5f9;
+      background: rgba(9, 13, 24, 0.55);
+      border-left: 3px solid var(--gold-main);
+      padding: 26px 28px;
+      border-radius: 0 16px 16px 0;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      color: var(--gold-light);
+      font-size: 0.98rem;
+    }
+
+    /* 3D Flip Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .flip-card {
+      height: 190px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--border-gold);
+    }
+
+    .flip-front {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+    }
+
+    .flip-front .emoji {
+      font-size: 2.1rem;
+      margin-bottom: 10px;
+    }
+
+    .flip-front h3 {
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+
+    .flip-front span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      transform: rotateY(180deg);
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    /* TWO-IMAGE BIRTHDAY SPOTLIGHT */
+    .photo-duo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .photo-frame {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      background: #0b1120;
+    }
+
+    .photo-caption {
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    /* Customize Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #0f172a;
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 26px;
+      margin: auto;
+    }
+
+    .modal-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      color: var(--gold-light);
+    }
+
+    .modal-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .field-group input, .field-group textarea {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .field-group textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- WAX SEAL OPENING SCREEN -->
+  <div id="intro-screen">
+    <div class="envelope-card">
+      <div class="envelope-date">December 10, 2026</div>
+      <h1 class="envelope-title">For Richmond</h1>
+      <p class="envelope-sub">A special birthday celebration awaits inside.</p>
+      <button class="wax-seal-btn" id="open-btn" aria-label="Open birthday card">R</button>
+      <div class="tap-hint">Tap the seal to open</div>
+    </div>
+  </div>
+
+  <!-- MAIN EXPERIENCE -->
+  <main class="container">
+    <div class="top-bar">
+      <span class="badge-date">✨ DECEMBER 10, 2026</span>
+      <div class="top-actions">
+        <button class="pill-btn" id="music-toggle">🎵 Play Music</button>
+        <button class="pill-btn" id="fireworks-btn">🎆 Fireworks</button>
+        <button class="pill-btn" id="customize-btn">✏️ Customize Link</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-kicker">Today We Celebrate You</div>
+      <h1 class="hero-name">Happy Birthday, Richmond!</h1>
+      <p class="hero-subtitle">
+        Wishing an extraordinary year ahead filled with bold wins, effortless joy, good health, and unforgettable memories.
+      </p>
+      <button class="cta-primary" id="celebrate-btn">🎉 Launch Celebration</button>
+    </section>
+
+    <!-- INTERACTIVE CAKE SECTION -->
+    <section class="glass-section">
+      <h2 class="section-heading">Make a Birthday Wish</h2>
+      <p class="section-desc">Tap the candles, or press the button below to blow them out.</p>
+
+      <div class="cake-stage">
+        <svg class="cake-svg" id="birthday-cake" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="150" cy="215" rx="125" ry="16" fill="#334155" />
+          <ellipse cx="150" cy="212" rx="115" ry="12" fill="#475569" />
+
+          <rect x="55" y="145" width="190" height="65" rx="14" fill="#1e293b" stroke="#eab308" stroke-width="2" />
+          <path d="M55 162 Q80 176 105 162 T155 162 T205 162 T245 162 L245 148 Q245 145 235 145 L65 145 Q55 145 55 148 Z" fill="#facc15" />
+
+          <rect x="85" y="92" width="130" height="55" rx="12" fill="#0f172a" stroke="#eab308" stroke-width="2" />
+          <path d="M85 106 Q105 118 125 106 T165 106 T215 106 L215 95 Q215 92 205 92 L95 92 Q85 92 85 95 Z" fill="#fde047" />
+
+          <g class="candle" data-index="0">
+            <rect x="112" y="54" width="10" height="38" rx="3" fill="#f8fafc" />
+            <rect x="112" y="64" width="10" height="6" fill="#eab308" />
+            <rect x="112" y="78" width="10" height="6" fill="#eab308" />
+            <circle class="smoke" cx="117" cy="44" r="5" fill="#cbd5e1" />
+            <path class="flame" d="M117 30 C123 39 123 48 117 51 C111 48 111 39 117 30 Z" fill="#f97316" />
+            <path class="flame" d="M117 36 C120 41 120 47 117 49 C114 47 114 41 117 36 Z" fill="#fef08a" />
+          </g>
+
+          <g class="candle" data-index="1">
+            <rect x="145" y="48" width="10" height="44" rx="3" fill="#f8fafc" />
+            <rect x="145" y="60" width="10" height="6" fill="#eab308" />
+            <rect x="145" y="75" width="10" height="6" fill="#eab308" />
+            <circle class="smoke" cx="150" cy="38" r="5" fill="#cbd5e1" />
+            <path class="flame" d="M150 24 C156 33 156 42 150 45 C144 42 144 33 150 24 Z" fill="#f97316" />
+            <path class="flame" d="M150 30 C153 35 153 41 150 43 C147 41 147 35 150 30 Z" fill="#fef08a" />
+          </g>
+
+          <g class="candle" data-index="2">
+            <rect x="178" y="54" width="10" height="38" rx="3" fill="#f8fafc" />
+            <rect x="178" y="64" width="10" height="6" fill="#eab308" />
+            <rect x="178" y="78" width="10" height="6" fill="#eab308" />
+            <circle class="smoke" cx="183" cy="44" r="5" fill="#cbd5e1" />
+            <path class="flame" d="M183 30 C189 39 189 48 183 51 C177 48 177 39 183 30 Z" fill="#f97316" />
+            <path class="flame" d="M183 36 C186 41 186 47 183 49 C180 47 180 41 183 36 Z" fill="#fef08a" />
+          </g>
+        </svg>
+
+        <div class="cake-controls">
+          <button class="cta-primary" id="blow-btn">💨 Blow Out Candles</button>
+          <!--<button class="pill-btn" id="mic-btn">🎙️ Use Mic to Blow</button>-->
+          <button class="pill-btn" id="relight-btn">🔥 Relight</button>
+        </div>
+
+        <div class="wish-banner" id="wish-banner">
+          ✨ Wish locked in! May everything you're hoping for come to life this year, Richmond!
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL BIRTHDAY NOTE -->
+    <section class="glass-section">
+      <h2 class="section-heading">A Note For You</h2>
+      <p class="section-desc">Celebrating the person you are today and every day.</p>
+      <div class="letter-box">
+        <p id="letter-body">
+          Happy Birthday! Today is all about celebrating you. May this new chapter bring you happiness, breakthroughs, more money, and moments that remind you just how appreciated you truly are.
+        </p>
+        <div class="letter-sign" id="letter-sender">—From Monju</div>
+      </div>
+    </section>
+
+    <!-- 3D FLIP TRIBUTE CARDS -->
+    <section class="glass-section">
+      <h2 class="section-heading">Four Reasons Today Matters</h2>
+      <p class="section-desc">Tap any card to flip it open.</p>
+
+      <div class="cards-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="emoji">🌟</div>
+              <h3>Your Presence</h3>
+              <span>Tap to reveal</span>
+            </div>
+            <div class="flip-back">
+              You bring warmth, calm, and genuine good vibes into every room you walk into.
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="emoji">🚀</div>
+              <h3>Your Drive</h3>
+              <span>Tap to reveal</span>
+            </div>
+            <div class="flip-back">
+              Your resilience and ambition inspire the people around you to aim higher too.
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="emoji">🤝</div>
+              <h3>Your Heart</h3>
+              <span>Tap to reveal</span>
+            </div>
+            <div class="flip-back">
+              The loyalty and care you show to the people in your corner never goes unnoticed.
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="emoji">🥂</div>
+              <h3>The Year Ahead</h3>
+              <span>Tap to reveal</span>
+            </div>
+            <div class="flip-back">
+              Here is to bigger doors opening, new adventures, and victories worth celebrating.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO-IMAGE BIRTHDAY SPOTLIGHT -->
+    <section class="glass-section">
+      <h2 class="section-heading">Birthday Spotlight</h2>
+      <p class="section-desc">Two favorite snapshots celebrating Richmond.</p>
+
+      <div class="photo-duo">
+        <figure class="photo-frame">
+          <img id="img-1" src="./images/rich.jpeg" alt="Richmond" />
+          <figcaption class="photo-caption" id="cap-1">Birthday Celebrant✨</figcaption>
+        </figure>
+
+        <figure class="photo-frame">
+          <img id="img-2" src="./images/hand%20hold%20(1).jpeg" alt="Special moment with Richmond" />
+          <figcaption class="photo-caption" id="cap-2">Richmond Monju 🤗</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      Crafted especially for Richmond Monju• December 10, 2026
+    </footer>
+  </main>
+
+  <!-- CUSTOMIZE & SHARE LINK MODAL -->
+  <div class="modal-backdrop" id="custom-modal">
+    <div class="modal-card">
+      <h3>Personalize &amp; Copy Share Link</h3>
+      <p>Update the birthday note, signature, or your two image URLs and captions.</p>
+      <div class="field-group">
+        <label for="input-msg">Birthday Note</label>
+        <textarea id="input-msg"></textarea>
+      </div>
+      <div class="field-group">
+        <label for="input-from">Signed By</label>
+        <input type="text" id="input-from" />
+      </div>
+      <div class="field-group">
+        <label for="input-img1">Image 1 URL (or filename in repo)</label>
+        <input type="text" id="input-img1" placeholder="./images/rich.jpeg" />
+      </div>
+      <div class="field-group">
+        <label for="input-cap1">Image 1 Caption</label>
+        <input type="text" id="input-cap1" />
+      </div>
+      <div class="field-group">
+        <label for="input-img2">Image 2 URL (or filename in repo)</label>
+        <input type="text" id="input-img2" placeholder="./images/hand%20hold%20(1).jpeg" />
+      </div>
+      <div class="field-group">
+        <label for="input-cap2">Image 2 Caption</label>
+        <input type="text" id="input-cap2" />
+      </div>
+      <div class="modal-actions">
+        <button class="pill-btn" id="close-modal">Cancel</button>
+        <button class="cta-primary" id="copy-link-btn">📋 Copy Custom Link</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- 1. DEFAULT & URL PARAMETER PERSONALIZATION ---
+    const DEFAULT_IMG_1 = "./images/rich.jpeg";
+    const DEFAULT_IMG_2 = "./images/hand%20hold%20(1).jpeg";
+
+    const params = new URLSearchParams(window.location.search);
+    const letterBody = document.getElementById('letter-body');
+    const letterSender = document.getElementById('letter-sender');
+    const img1El = document.getElementById('img-1');
+    const img2El = document.getElementById('img-2');
+    const cap1El = document.getElementById('cap-1');
+    const cap2El = document.getElementById('cap-2');
+
+    if (params.get('msg')) letterBody.textContent = params.get('msg');
+    if (params.get('from')) letterSender.textContent = params.get('from');
+
+    img1El.src = params.get('img1') || DEFAULT_IMG_1;
+    img2El.src = params.get('img2') || DEFAULT_IMG_2;
+
+    if (params.get('cap1')) cap1El.textContent = params.get('cap1');
+    if (params.get('cap2')) cap2El.textContent = params.get('cap2');
+
+    // --- 2. WEB AUDIO API HAPPY BIRTHDAY SYNTH ---
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    const notes = [
+      [261.63, 280], [261.63, 280], [293.66, 550], [261.63, 550], [349.23, 550], [329.63, 950],
+      [261.63, 280], [261.63, 280], [293.66, 550], [261.63, 550], [392.00, 550], [349.23, 950],
+      [261.63, 280], [261.63, 280], [523.25, 550], [440.00, 550], [349.23, 550], [329.63, 550], [293.66, 950],
+      [466.16, 280], [466.16, 280], [440.00, 550], [349.23, 550], [392.00, 550], [349.23, 1100]
+    ];
+
+    function playTone(freq, duration) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.16, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration / 1000);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration / 1000 + 0.05);
+    }
+
+    function startMelody() {
+      if (isPlaying) return;
+      isPlaying = true;
+      document.getElementById('music-toggle').textContent = '⏸️ Pause Music';
+      let step = 0;
+
+      function nextNote() {
+        if (!isPlaying) return;
+        const [freq, dur] = notes[step];
+        playTone(freq, dur);
+        step = (step + 1) % notes.length;
+        melodyTimer = setTimeout(nextNote, dur + 70);
+      }
+      nextNote();
+    }
+
+    function stopMelody() {
+      isPlaying = false;
+      clearTimeout(melodyTimer);
+      document.getElementById('music-toggle').textContent = '🎵 Play Music';
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', () => {
+      if (isPlaying) stopMelody();
+      else startMelody();
+    });
+
+    // --- 3. CONFETTI & FIREWORKS CANVAS ENGINE ---
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const palette = ['#facc15', '#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#ffffff'];
+
+    function launchBurst(x, y, count = 70) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          size: Math.random() * 5 + 3,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.01
+        });
+      }
+    }
+
+    function launchFireworksShow() {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          launchBurst(
+            Math.random() * canvas.width * 0.7 + canvas.width * 0.15,
+            Math.random() * canvas.height * 0.45 + canvas.height * 0.12,
+            85
+          );
+        }, i * 320);
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        p.vx *= 0.98;
+        p.alpha -= p.decay;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // --- 4. INTRO SEAL REVEAL ---
+    document.getElementById('open-btn').addEventListener('click', () => {
+      document.getElementById('intro-screen').classList.add('opened');
+      launchFireworksShow();
+      startMelody();
+    });
+
+    document.getElementById('fireworks-btn').addEventListener('click', launchFireworksShow);
+    document.getElementById('celebrate-btn').addEventListener('click', launchFireworksShow);
+
+    // --- 5. INTERACTIVE CANDLES & MICROPHONE BLOW ---
+    const candles = document.querySelectorAll('.candle');
+    const wishBanner = document.getElementById('wish-banner');
+
+    function extinguishCandle(candleEl) {
+      const flames = candleEl.querySelectorAll('.flame');
+      const smoke = candleEl.querySelector('.smoke');
+      let wasLit = false;
+      flames.forEach(f => {
+        if (!f.classList.contains('out')) {
+          f.classList.add('out');
+          wasLit = true;
+        }
+      });
+      if (wasLit && smoke) {
+        smoke.classList.remove('rising');
+        void smoke.offsetWidth;
+        smoke.classList.add('rising');
+      }
+      checkAllOut();
+    }
+
+    function blowAllCandles() {
+      candles.forEach(c => extinguishCandle(c));
+    }
+
+    function relightAllCandles() {
+      candles.forEach(c => {
+        c.querySelectorAll('.flame').forEach(f => f.classList.remove('out'));
+      });
+      wishBanner.classList.remove('visible');
+    }
+
+    function checkAllOut() {
+      const anyLit = Array.from(document.querySelectorAll('.flame')).some(f => !f.classList.contains('out'));
+      if (!anyLit && !wishBanner.classList.contains('visible')) {
+        wishBanner.classList.add('visible');
+        launchFireworksShow();
+      }
+    }
+
+    candles.forEach(c => c.addEventListener('click', () => extinguishCandle(c)));
+    document.getElementById('blow-btn').addEventListener('click', blowAllCandles);
+    document.getElementById('relight-btn').addEventListener('click', relightAllCandles);
+
+    document.getElementById('mic-btn').addEventListener('click', async function () {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const micCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = micCtx.createMediaStreamSource(stream);
+        const analyser = micCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        this.textContent = '🌬️ Blow into mic now...';
+
+        const detectBlow = () => {
+          analyser.getByteFrequencyData(data);
+          const avg = data.reduce((a, b) => a + b, 0) / data.length;
+          if (avg > 48) {
+            blowAllCandles();
+            stream.getTracks().forEach(t => t.stop());
+            this.textContent = '🎙️ Use Mic to Blow';
+            return;
+          }
+          if (stream.active) requestAnimationFrame(detectBlow);
+        };
+        detectBlow();
+      } catch (err) {
+        alert('Microphone permission was not granted—use the "Blow Out Candles" button or tap the flames!');
+      }
+    });
+
+    // --- 6. CUSTOMIZE & SHARE URL MODAL ---
+    const modal = document.getElementById('custom-modal');
+    const inputMsg = document.getElementById('input-msg');
+    const inputFrom = document.getElementById('input-from');
+    const inputImg1 = document.getElementById('input-img1');
+    const inputCap1 = document.getElementById('input-cap1');
+    const inputImg2 = document.getElementById('input-img2');
+    const inputCap2 = document.getElementById('input-cap2');
+
+    document.getElementById('customize-btn').addEventListener('click', () => {
+      inputMsg.value = letterBody.textContent.trim();
+      inputFrom.value = letterSender.textContent.trim();
+      inputImg1.value = params.get('img1') || DEFAULT_IMG_1;
+      inputCap1.value = cap1El.textContent.trim();
+      inputImg2.value = params.get('img2') || DEFAULT_IMG_2;
+      inputCap2.value = cap2El.textContent.trim();
+      modal.classList.add('open');
+    });
+
+    document.getElementById('close-modal').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      const msgVal = inputMsg.value.trim();
+      const fromVal = inputFrom.value.trim();
+      const i1Val = inputImg1.value.trim();
+      const c1Val = inputCap1.value.trim();
+      const i2Val = inputImg2.value.trim();
+      const c2Val = inputCap2.value.trim();
+
+      letterBody.textContent = msgVal;
+      letterSender.textContent = fromVal;
+      if (i1Val) img1El.src = i1Val;
+      if (c1Val) cap1El.textContent = c1Val;
+      if (i2Val) img2El.src = i2Val;
+      if (c2Val) cap2El.textContent = c2Val;
+
+      const shareUrl = new URL(window.location.href.split('?')[0]);
+      if (msgVal) shareUrl.searchParams.set('msg', msgVal);
+      if (fromVal) shareUrl.searchParams.set('from', fromVal);
+      if (i1Val) shareUrl.searchParams.set('img1', i1Val);
+      if (c1Val) shareUrl.searchParams.set('cap1', c1Val);
+      if (i2Val) shareUrl.searchParams.set('img2', i2Val);
+      if (c2Val) shareUrl.searchParams.set('cap2', c2Val);
+
+      navigator.clipboard.writeText(shareUrl.toString()).then(() => {
+        alert('Custom link copied! You can paste and send it directly to Richmond.');
+        modal.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
